@@ -245,19 +245,34 @@ if st.button("🔮 Predict Performance", use_container_width=True):
         )
 
         # Early Warning System
-        if prediction < 40:
-            st.error(
-                "⚠️ Early Warning: Student may require additional academic support."
-            )
-        elif prediction < 60:
-            st.warning(
-                "📚 Recommendation: Increase study time and practice regularly."
-            )
-        else:
-            st.info(
-                "✅ Keep maintaining the current study performance."
-            )
+        
+           st.subheader("⚠️ Early Warning System")
 
+      if prediction >= 75:
+
+    risk_level = "🟢 LOW RISK"
+    risk_message = "Student is performing well and is not currently at academic risk."
+
+    st.success(risk_level)
+    st.info("✅ Recommendation: Keep maintaining the current study performance.")
+
+elif prediction >= 50:
+
+    risk_level = "🟡 MEDIUM RISK"
+    risk_message = "Student may need some academic improvement."
+
+    st.warning(risk_level)
+    st.info("📚 Recommendation: Increase study time and practice regularly.")
+
+else:
+
+    risk_level = "🔴 HIGH RISK"
+    risk_message = "Student may require immediate academic support."
+
+    st.error(risk_level)
+    st.warning("⚠️ Recommendation: Provide additional academic support and monitor the student's progress.")
+
+st.write(risk_message)
 # -----------------------------
 # Footer
 # -----------------------------
